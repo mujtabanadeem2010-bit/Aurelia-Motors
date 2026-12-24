@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurelia Motors | Luxury Car Showroom</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0b0b0c',
+                        surface: '#141416',
+                        gold: '#d4af37',
+                        'gold-light': '#e8cc6e',
+                        silver: '#a1a1aa'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for a refined look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0b0c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+        /* Subtle fade-in animation for filtered cards */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-white font-sans antialiased selection:bg-gold selection:text-obsidian">
+
+    <!-- 1. Sticky Navigation Bar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-obsidian/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full border border-gold/60 flex items-center justify-center bg-surface group-hover:border-gold transition-colors">
+                        <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L4 19h3.5l1.5-3.5h6L16.5 19H20L12 2zm0 5.8L14 13h-4l2-5.2z"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-xl tracking-[0.2em] uppercase text-white">Aurelia</span>
+                        <span class="text-[9px] tracking-[0.35em] uppercase text-gold -mt-1">Motors</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-sm text-silver hover:text-gold transition-colors tracking-wide">Home</a>
+                    <a href="#collection" class="text-sm text-silver hover:text-gold transition-colors tracking-wide">Collection</a>
+                    <a href="#heritage" class="text-sm text-silver hover:text-gold transition-colors tracking-wide">Heritage</a>
+                    <a href="#services" class="text-sm text-silver hover:text-gold transition-colors tracking-wide">Services</a>
+                    <a href="#contact" class="text-sm text-silver hover:text-gold transition-colors tracking-wide">Contact</a>
+                </nav>
+
+                <!-- CTA Button & Mobile Menu Toggle -->
+                <div class="flex items-center gap-4">
+                    <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-obsidian bg-gold hover:bg-gold-light rounded-full transition-all duration-300 shadow-lg shadow-gold/10">
+                        Book Viewing
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-silver hover:text-white hover:bg-surface transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-surface border-b border-white/10 px-4 pt-2 pb-6 space-y-3">
+            <a href="#home" class="block py-2 text-sm text-silver hover:text-gold">Home</a>
+            <a href="#collection" class="block py-2 text-sm text-silver hover:text-gold">Collection</a>
+            <a href="#heritage" class="block py-2 text-sm text-silver hover:text-gold">Heritage</a>
+            <a href="#services" class="block py-2 text-sm text-silver hover:text-gold">Services</a>
+            <a href="#contact" class="block py-2 text-sm text-silver hover:text-gold">Contact</a>
+            <a href="#contact" class="mt-2 block w-full text-center px-5 py-3 text-xs font-semibold uppercase tracking-widest text-obsidian bg-gold rounded-full">
+                Book Viewing
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. Full-Bleed Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1920&q=85" 
+                 alt="Aurelia Motors Flagship Supercar" 
+                 onerror="this.src='https://placehold.co/1920x1080/0b0b0c/d4af37?text=Aurelia+Motors'"
+                 class="w-full h-full object-cover object-center scale-105 opacity-60">
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/50 to-obsidian/70"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="inline-block px-4 py-1.5 mb-6 text-xs uppercase tracking-[0.3em] text-gold border border-gold/30 rounded-full bg-obsidian/50 backdrop-blur-sm">
+                Curated Automotive Excellence
+            </p>
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-tight text-white mb-6">
+                Precision. Prestige. <span class="text-gold italic">Performance.</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-silver font-light leading-relaxed mb-10">
+                Welcome to Aurelia Motors—an exclusive sanctuary for collectors and connoisseurs of the world’s rarest supercars, bespoke grand tourers, and electric marvels.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#collection" class="w-full sm:w-auto px-8 py-4 text-xs font-semibold uppercase tracking-widest text-obsidian bg-gold hover:bg-gold-light rounded-full transition-all duration-300 shadow-lg shadow-gold/20">
+                    Explore Collection
+                </a>
+                <a href="#contact" class="w-full sm:w-auto px-8 py-4 text-xs font-semibold uppercase tracking-widest text-white border border-white/25 hover:border-gold hover:text-gold bg-white/5 backdrop-blur-sm rounded-full transition-all duration-300">
+                    Book Test Drive
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Filterable Showroom Collection -->
+    <section id="collection" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div>
+                <p class="text-xs uppercase tracking-[0.25em] text-gold mb-2">The Showroom</p>
+                <h2 class="font-serif text-3xl sm:text-5xl font-medium text-white">Curated Collection</h2>
+            </div>
+
+            <!-- Interactive Category Tabs -->
+            <div id="filter-tabs" class="flex flex-wrap gap-2">
+                <button data-filter="All" class="filter-btn active px-5 py-2.5 text-xs uppercase tracking-wider rounded-full transition-all bg-gold text-obsidian font-semibold">All</button>
+                <button data-filter="Supercars" class="filter-btn px-5 py-2.5 text-xs uppercase tracking-wider rounded-full transition-all bg-surface text-silver border border-white/10 hover:border-gold/50 hover:text-white">Supercars</button>
+                <button data-filter="Luxury Sedans" class="filter-btn px-5 py-2.5 text-xs uppercase tracking-wider rounded-full transition-all bg-surface text-silver border border-white/10 hover:border-gold/50 hover:text-white">Luxury Sedans</button>
+                <button data-filter="Electric SUVs" class="filter-btn px-5 py-2.5 text-xs uppercase tracking-wider rounded-full transition-all bg-surface text-silver border border-white/10 hover:border-gold/50 hover:text-white">Electric SUVs</button>
+            </div>
+        </div>
+
+        <!-- Car Grid (Populated via JS) -->
+        <div id="car-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Cards injected here -->
+        </div>
+    </section>
+
+    <!-- 4. Heritage / About Section -->
+    <section id="heritage" class="py-24 bg-surface/50 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- Left Image -->
+                <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80" 
+                         alt="Aurelia Motors Heritage" 
+                         onerror="this.src='https://placehold.co/1000x700/141416/d4af37?text=Heritage'"
+                         class="w-full h-80 sm:h-[420px] object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-6">
+                        <p class="font-serif italic text-gold text-lg">“Every vehicle we curate is a masterpiece of engineering and timeless design.”</p>
+                    </div>
+                </div>
+
+                <!-- Right Content -->
+                <div>
+                    <p class="text-xs uppercase tracking-[0.25em] text-gold mb-2">Our Heritage</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-medium text-white mb-6">A Legacy Built on Passion & Discretion</h2>
+                    <p class="text-silver font-light leading-relaxed mb-8">
+                        Founded for the most discerning automotive enthusiasts, Aurelia Motors bridges the gap between iconic heritage and cutting-edge performance. Each machine in our showroom undergoes a rigorous 200-point provenance and mechanical certification before it earns the Aurelia seal.
+                    </p>
+
+                    <!-- 3 Key Metrics -->
+                    <div class="grid grid-cols-3 gap-4 sm:gap-6 pt-6 border-t border-white/10">
+                        <div>
+                            <p class="font-serif text-3xl sm:text-4xl text-gold font-semibold">15+</p>
+                            <p class="text-xs uppercase tracking-wider text-silver mt-1">Years</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-3xl sm:text-4xl text-gold font-semibold">120+</p>
+                            <p class="text-xs uppercase tracking-wider text-silver mt-1">Rare Models</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-3xl sm:text-4xl text-gold font-semibold">100%</p>
+                            <p class="text-xs uppercase tracking-wider text-silver mt-1">Certified</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Bespoke Services Section -->
+    <section id="services" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <p class="text-xs uppercase tracking-[0.25em] text-gold mb-2">White-Glove Ownership</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-medium text-white mb-4">Bespoke Services</h2>
+            <p class="text-silver font-light">Tailored solutions designed to make acquiring, maintaining, and enjoying your collection effortless.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Service 1 -->
+            <div class="bg-surface border border-white/5 hover:border-gold/40 rounded-2xl p-8 transition-all duration-300 group">
+                <div class="w-12 h-12 rounded-xl bg-obsidian border border-gold/20 flex items-center justify-center mb-6 group-hover:bg-gold group-hover:text-obsidian text-gold transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-medium text-white mb-2">Private Sourcing</h3>
+                <p class="text-sm text-silver font-light leading-relaxed">Global access to off-market allocations, limited editions, and collector-grade icons tailored to your exact specification.</p>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="bg-surface border border-white/5 hover:border-gold/40 rounded-2xl p-8 transition-all duration-300 group">
+                <div class="w-12 h-12 rounded-xl bg-obsidian border border-gold/20 flex items-center justify-center mb-6 group-hover:bg-gold group-hover:text-obsidian text-gold transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-medium text-white mb-2">Concierge Delivery</h3>
+                <p class="text-sm text-silver font-light leading-relaxed">Enclosed, climate-controlled transport directly to your residence or private estate anywhere in the world.</p>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="bg-surface border border-white/5 hover:border-gold/40 rounded-2xl p-8 transition-all duration-300 group">
+                <div class="w-12 h-12 rounded-xl bg-obsidian border border-gold/20 flex items-center justify-center mb-6 group-hover:bg-gold group-hover:text-obsidian text-gold transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-medium text-white mb-2">Financing & Leasing</h3>
+                <p class="text-sm text-silver font-light leading-relaxed">Discreet, bespoke financial structures and flexible lease programs crafted exclusively for luxury vehicle acquisitions.</p>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="bg-surface border border-white/5 hover:border-gold/40 rounded-2xl p-8 transition-all duration-300 group">
+                <div class="w-12 h-12 rounded-xl bg-obsidian border border-gold/20 flex items-center justify-center mb-6 group-hover:bg-gold group-hover:text-obsidian text-gold transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-medium text-white mb-2">Detailing & Care</h3>
+                <p class="text-sm text-silver font-light leading-relaxed">Concours-grade paint correction, ceramic coating, PPF protection, and scheduled specialist maintenance.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Interactive Book a Private Viewing / Contact Form -->
+    <section id="contact" class="py-24 bg-surface/50 border-t border-white/5">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <p class="text-xs uppercase tracking-[0.25em] text-gold mb-2">Private Consultation</p>
+                <h2 class="font-serif text-3xl sm:text-5xl font-medium text-white mb-4">Book a Private Viewing</h2>
+                <p class="text-silver font-light">Arrange an exclusive showroom appointment or test drive with our senior specialists.</p>
+            </div>
+
+            <div class="bg-surface border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                <!-- Confirmation Message Banner -->
+                <div id="form-success" class="hidden mb-6 p-5 rounded-2xl bg-gold/10 border border-gold/40 text-center">
+                    <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gold text-obsidian mb-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-white font-medium text-lg">Appointment Request Received</h4>
+                    <p id="form-success-text" class="text-sm text-silver mt-1"></p>
+                </div>
+
+                <form id="booking-form" novalidate class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Full Name -->
+                        <div>
+                            <label for="fullName" class="block text-xs uppercase tracking-wider text-silver mb-2">Full Name *</label>
+                            <input type="text" id="fullName" placeholder="Alexander Vance" 
+                                   class="w-full px-4 py-3.5 bg-obsidian border border-white/10 rounded-xl text-white placeholder-silver/40 focus:outline-none focus:border-gold transition-colors">
+                            <p id="error-fullName" class="hidden text-xs text-red-400 mt-1.5">Please enter your full name.</p>
+                        </div>
+
+                        <!-- Email -->
+                        <div>
+                            <label for="email" class="block text-xs uppercase tracking-wider text-silver mb-2">Email Address *</label>
+                            <input type="email" id="email" placeholder="alexander@example.com" 
+                                   class="w-full px-4 py-3.5 bg-obsidian border border-white/10 rounded-xl text-white placeholder-silver/40 focus:outline-none focus:border-gold transition-colors">
+                            <p id="error-email" class="hidden text-xs text-red-400 mt-1.5">Please enter a valid email address.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Phone -->
+                        <div>
+                            <label for="phone" class="block text-xs uppercase tracking-wider text-silver mb-2">Phone Number *</label>
+                            <input type="tel" id="phone" placeholder="+1 (555) 234-5678" 
+                                   class="w-full px-4 py-3.5 bg-obsidian border border-white/10 rounded-xl text-white placeholder-silver/40 focus:outline-none focus:border-gold transition-colors">
+                            <p id="error-phone" class="hidden text-xs text-red-400 mt-1.5">Please enter a valid phone number.</p>
+                        </div>
+
+                        <!-- Preferred Vehicle -->
+                        <div>
+                            <label for="vehicle" class="block text-xs uppercase tracking-wider text-silver mb-2">Vehicle of Interest *</label>
+                            <select id="vehicle" class="w-full px-4 py-3.5 bg-obsidian border border-white/10 rounded-xl text-white focus:outline-none focus:border-gold transition-colors">
+                                <option value="">Select a model...</option>
+                                <option value="Ferrari SF90 Stradale">Ferrari SF90 Stradale</option>
+                                <option value="Rolls-Royce Spectre">Rolls-Royce Spectre</option>
+                                <option value="Porsche 911 GT3 RS">Porsche 911 GT3 RS</option>
+                                <option value="Lamborghini Revuelto">Lamborghini Revuelto</option>
+                                <option value="Bentley Continental GT">Bentley Continental GT</option>
+                                <option value="Mercedes-AMG G63">Mercedes-AMG G63</option>
+                            </select>
+                            <p id="error-vehicle" class="hidden text-xs text-red-400 mt-1.5">Please select a vehicle.</p>
+                        </div>
+                    </div>
+
+                    <!-- Message / Notes -->
+                    <div>
+                        <label for="notes" class="block text-xs uppercase tracking-wider text-silver mb-2">Preferred Date & Requests</label>
+                        <textarea id="notes" rows="3" placeholder="Let us know your preferred date, time, or any bespoke requests..." 
+                                  class="w-full px-4 py-3.5 bg-obsidian border border-white/10 rounded-xl text-white placeholder-silver/40 focus:outline-none focus:border-gold transition-colors resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 text-xs font-semibold uppercase tracking-widest text-obsidian bg-gold hover:bg-gold-light rounded-full transition-all duration-300 shadow-lg shadow-gold/15">
+                        Request Private Viewing
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Clean Footer -->
+    <footer class="bg-obsidian border-t border-white/10 py-14 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/5">
+            <!-- Brand -->
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="font-serif text-xl tracking-[0.2em] uppercase text-white">Aurelia</span>
+                    <span class="text-[10px] tracking-[0.35em] uppercase text-gold">Motors</span>
+                </div>
+                <p class="text-sm text-silver font-light leading-relaxed max-w-xs">
+                    Dedicated to curating the world’s finest automobiles with unmatched transparency, heritage, and white-glove service.
+                </p>
+            </div>
+
+            <!-- Showroom Location & Hours -->
+            <div class="space-y-2 text-sm text-silver font-light">
+                <h4 class="text-xs uppercase tracking-widest text-gold font-semibold mb-3">Showroom</h4>
+                <p>742 Sovereign Boulevard, Beverly Hills, CA 90210</p>
+                <p>Mon – Sat: 9:30 AM – 7:00 PM</p>
+                <p>Sunday: By Private Appointment Only</p>
+            </div>
+
+            <!-- Contact & Social -->
+            <div>
+                <h4 class="text-xs uppercase tracking-widest text-gold font-semibold mb-3">Connect</h4>
+                <p class="text-sm text-silver font-light mb-4">concierge@aureliamotors.com</p>
+                <div class="flex items-center gap-3">
+                    <a href="#home" aria-label="Instagram" class="w-10 h-10 rounded-full bg-surface border border-white/10 flex items-center justify-center text-silver hover:text-gold hover:border-gold/50 transition-colors">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                    <a href="#home" aria-label="X / Twitter" class="w-10 h-10 rounded-full bg-surface border border-white/10 flex items-center justify-center text-silver hover:text-gold hover:border-gold/50 transition-colors">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </a>
+                    <a href="#home" aria-label="YouTube" class="w-10 h-10 rounded-full bg-surface border border-white/10 flex items-center justify-center text-silver hover:text-gold hover:border-gold/50 transition-colors">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-6 text-center text-xs text-silver/60">
+            &copy; 2026 Aurelia Motors. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Interactive Vehicle Details Modal -->
+    <div id="car-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-2xl bg-surface border border-white/10 rounded-3xl overflow-hidden shadow-2xl animate-fade-in">
+            <!-- Close Button -->
+            <button id="close-modal" aria-label="Close Modal" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-obsidian/80 text-white hover:text-gold flex items-center justify-center border border-white/15 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <!-- Modal Image -->
+            <div class="relative h-60 sm:h-72 bg-obsidian">
+                <img id="modal-image" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
+                <span id="modal-category" class="absolute bottom-4 left-6 px-3 py-1 text-[10px] uppercase tracking-widest bg-gold text-obsidian font-semibold rounded-full"></span>
+            </div>
+
+            <!-- Modal Details -->
+            <div class="p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <h3 id="modal-name" class="font-serif text-2xl sm:text-3xl text-white font-medium"></h3>
+                    <p id="modal-price" class="text-xl font-semibold text-gold"></p>
+                </div>
+                <p id="modal-desc" class="text-sm text-silver font-light leading-relaxed mb-6"></p>
+
+                <!-- Specs Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+                    <div class="bg-obsidian rounded-xl p-3 border border-white/5">
+                        <p class="text-[10px] uppercase tracking-wider text-silver">Power</p>
+                        <p id="modal-hp" class="text-sm font-semibold text-white mt-0.5"></p>
+                    </div>
+                    <div class="bg-obsidian rounded-xl p-3 border border-white/5">
+                        <p class="text-[10px] uppercase tracking-wider text-silver">0–60 mph</p>
+                        <p id="modal-accel" class="text-sm font-semibold text-white mt-0.5"></p>
+                    </div>
+                    <div class="bg-obsidian rounded-xl p-3 border border-white/5">
+                        <p class="text-[10px] uppercase tracking-wider text-silver">Top Speed</p>
+                        <p id="modal-speed" class="text-sm font-semibold text-white mt-0.5"></p>
+                    </div>
+                    <div class="bg-obsidian rounded-xl p-3 border border-white/5">
+                        <p class="text-[10px] uppercase tracking-wider text-silver">Powertrain</p>
+                        <p id="modal-engine" class="text-sm font-semibold text-white mt-0.5"></p>
+                    </div>
+                </div>
+
+                <!-- Booking Trigger -->
+                <button id="modal-book-btn" class="w-full py-3.5 text-xs font-semibold uppercase tracking-widest text-obsidian bg-gold hover:bg-gold-light rounded-full transition-colors">
+                    Book Private Viewing for This Model
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Vehicle Inventory Data
+        const cars = [
+            {
+                id: 1,
+                name: 'Ferrari SF90 Stradale',
+                category: 'Supercars',
+                hp: '986 HP',
+                accel: '2.5 sec',
+                speed: '211 mph',
+                engine: 'Twin-Turbo V8 Hybrid',
+                price: '$524,000',
+                image: 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=900&q=80',
+                description: 'Maranello’s flagship plug-in hybrid supercar blends Formula 1 aerodynamics with electrifying all-wheel-drive traction.'
+            },
+            {
+                id: 2,
+                name: 'Rolls-Royce Spectre',
+                category: 'Luxury Sedans',
+                hp: '577 HP',
+                accel: '4.4 sec',
+                speed: '155 mph',
+                engine: 'Dual-Motor Electric',
+                price: '$420,000',
+                image: 'https://images.unsplash.com/photo-1631295868223-63265b40d9e4?auto=format&fit=crop&w=900&q=80',
+                description: 'An ultra-luxury electric super coupé offering whisper-quiet serenity, Starlight Doors, and effortless grand touring poise.'
+            },
+            {
+                id: 3,
+                name: 'Porsche 911 GT3 RS',
+                category: 'Supercars',
+                hp: '518 HP',
+                accel: '3.0 sec',
+                speed: '184 mph',
+                engine: '4.0L Flat-6 NA',
+                price: '$241,300',
+                image: 'https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=900&q=80',
+                description: 'Engineered directly from motorsport, featuring active DRS aero and a blistering 9,000 RPM naturally aspirated flat-six.'
+            },
+            {
+                id: 4,
+                name: 'Lamborghini Revuelto',
+                category: 'Supercars',
+                hp: '1,001 HP',
+                accel: '2.5 sec',
+                speed: '217 mph',
+                engine: '6.5L V12 Plug-In Hybrid',
+                price: '$608,358',
+                image: 'https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=900&q=80',
+                description: 'The iconic V12 reborn for a new era—combining razor-sharp scissor-door drama with three axial-flux electric motors.'
+            },
+            {
+                id: 5,
+                name: 'Bentley Continental GT',
+                category: 'Luxury Sedans',
+                hp: '771 HP',
+                accel: '3.1 sec',
+                speed: '208 mph',
+                engine: 'Ultra-Perf V8 Hybrid',
+                price: '$302,100',
+                image: 'https://admin.alexandersprestige.co.uk/app/uploads/2026/02/IMG_2042.jpg',
+                description: 'Handcrafted British elegance featuring quilted leather, rotating veneer displays, and effortless transcontinental speed.'
+            },
+            {
+                id: 6,
+                name: 'Mercedes-AMG G63',
+                category: 'Electric SUVs',
+                hp: '577 HP',
+                accel: '4.2 sec',
+                speed: '149 mph',
+                engine: 'Mild-Hybrid / EQ Option',
+                price: '$183,000',
+                image: 'https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=900&q=80',
+                description: 'Unmistakable presence meets modern electrified refinement in the world’s most iconic luxury performance SUV.'
+            }
+        ];
+
+        const carGrid = document.getElementById('car-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const modal = document.getElementById('car-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+        const modalBookBtn = document.getElementById('modal-book-btn');
+        let currentModalCar = null;
+
+        // Render Car Cards
+        function renderCars(filter = 'All') {
+            const filtered = filter === 'All' ? cars : cars.filter(car => car.category === filter);
+            carGrid.innerHTML = filtered.map(car => `
+                <article class="bg-surface border border-white/5 hover:border-gold/40 rounded-2xl overflow-hidden flex flex-col transition-all duration-300 group animate-fade-in">
+                    <div class="relative h-56 overflow-hidden bg-obsidian">
+                        <img src="${car.image}" 
+                             alt="${car.name}" 
+                             onerror="this.src='https://placehold.co/900x600/141416/d4af37?text=${encodeURIComponent(car.name)}'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 text-[10px] uppercase tracking-widest bg-obsidian/80 backdrop-blur-sm text-gold border border-gold/30 rounded-full">
+                            ${car.category}
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <div class="flex items-start justify-between gap-2 mb-4">
+                            <h3 class="font-serif text-xl text-white font-medium">${car.name}</h3>
+                            <span class="text-sm font-semibold text-gold whitespace-nowrap">${car.price}</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 mb-6 text-xs text-silver">
+                            <div class="bg-obsidian rounded-lg p-2.5 border border-white/5">
+                                <span class="block text-[10px] uppercase tracking-wider text-silver/60">Power</span>
+                                <span class="text-white font-medium">${car.hp}</span>
+                            </div>
+                            <div class="bg-obsidian rounded-lg p-2.5 border border-white/5">
+                                <span class="block text-[10px] uppercase tracking-wider text-silver/60">0–60 mph</span>
+                                <span class="text-white font-medium">${car.accel}</span>
+                            </div>
+                        </div>
+                        <button onclick="openModal(${car.id})" class="mt-auto w-full py-3 text-xs font-semibold uppercase tracking-widest text-white border border-white/15 hover:border-gold hover:bg-gold hover:text-obsidian rounded-full transition-all duration-300">
+                            View Details
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Category Filter Tabs
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-gold', 'text-obsidian', 'font-semibold');
+                    b.classList.add('bg-surface', 'text-silver', 'border', 'border-white/10');
+                });
+                btn.classList.remove('bg-surface', 'text-silver', 'border', 'border-white/10');
+                btn.classList.add('bg-gold', 'text-obsidian', 'font-semibold');
+                renderCars(btn.dataset.filter);
+            });
+        });
+
+        // Open Vehicle Details Modal
+        function openModal(id) {
+            const car = cars.find(c => c.id === id);
+            if (!car) return;
+            currentModalCar = car;
+
+            document.getElementById('modal-image').src = car.image;
+            document.getElementById('modal-image').alt = car.name;
+            document.getElementById('modal-category').textContent = car.category;
+            document.getElementById('modal-name').textContent = car.name;
+            document.getElementById('modal-price').textContent = car.price;
+            document.getElementById('modal-desc').textContent = car.description;
+            document.getElementById('modal-hp').textContent = car.hp;
+            document.getElementById('modal-accel').textContent = car.accel;
+            document.getElementById('modal-speed').textContent = car.speed;
+            document.getElementById('modal-engine').textContent = car.engine;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // Modal Booking Trigger -> Pre-fills form & scrolls to Contact
+        modalBookBtn.addEventListener('click', () => {
+            if (currentModalCar) {
+                document.getElementById('vehicle').value = currentModalCar.name;
+            }
+            closeModal();
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Contact / Booking Form Validation
+        const form = document.getElementById('booking-form');
+        const formSuccess = document.getElementById('form-success');
+        const formSuccessText = document.getElementById('form-success-text');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let isValid = true;
+
+            const fields = [
+                { id: 'fullName', valid: val => val.trim().length >= 2 },
+                { id: 'email', valid: val => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim()) },
+                { id: 'phone', valid: val => val.trim().length >= 7 },
+                { id: 'vehicle', valid: val => val.trim() !== '' }
+            ];
+
+            fields.forEach(field => {
+                const input = document.getElementById(field.id);
+                const errEl = document.getElementById(`error-${field.id}`);
+                if (!field.valid(input.value)) {
+                    errEl.classList.remove('hidden');
+                    input.classList.add('border-red-400');
+                    isValid = false;
+                } else {
+                    errEl.classList.add('hidden');
+                    input.classList.remove('border-red-400');
+                }
+            });
+
+            if (isValid) {
+                const name = document.getElementById('fullName').value.trim();
+                const vehicle = document.getElementById('vehicle').value;
+                formSuccessText.textContent = `Thank you, ${name}. Our concierge will reach out shortly to confirm your private viewing of the ${vehicle}.`;
+                formSuccess.classList.remove('hidden');
+                form.reset();
+                formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        });
+
+        // Initialize Showroom Grid
+        renderCars();
+    </script>
+</body>
+</html>
